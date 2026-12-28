@@ -6,6 +6,7 @@
 <title>Q21 Finance Hub</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><defs><linearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'><stop offset='0%25' stop-color='%23C9A96E'/><stop offset='100%25' stop-color='%23C1622A'/></linearGradient></defs><rect width='32' height='32' rx='7' fill='%230D1117'/><rect width='32' height='32' rx='7' fill='url(%23g)' opacity='0.9'/><text x='16' y='22' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='14' fill='%230D1117'>Q21</text></svg>">
 <script src="https://accounts.google.com/gsi/client" async defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Montserrat+Alternates:wght@500;600;700&family=Montserrat:wght@400;500;600&family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
 <style>
 :root {
   --bg: #f5f5f7;
@@ -395,6 +396,46 @@ code { font-family: var(--mono); font-size: 11px; background: rgba(0,0,0,0.05); 
 .db-panel{background:var(--bg);border:1px solid var(--border2);border-radius:14px;padding:24px 28px;width:100%;max-width:440px;max-height:90vh;overflow-y:auto}
 .db-cliente{font-size:18px;font-weight:650;letter-spacing:-0.3px;color:var(--text);margin-bottom:4px}
 .db-info{font-size:12px;color:var(--muted);margin-bottom:20px}
+/* FH:BEGIN */
+#page-frentes[data-fh=escuro]{
+  --bg:#090909; --pn:#121212; --pn-h:#171717; --pn2:#1c1c1c; --ln:#232323; --tx:#ececec; --mu:#8c8c8c; --mu2:#6a6a6a;
+  --acc:#e3b462; --acc2:#b08d57; --bar:#5e4c30; --bar-neg:#5a3a31; --pos:#e3b462; --neg:#e08a74;
+  --f-tit:"Montserrat Alternates",Montserrat,sans-serif; --f-tx:Montserrat,system-ui,sans-serif; --opsz:normal;
+  --tit-w:600; --tit-ls:-.01em; --r:10px; --r-sm:6px; --card-bd:0 0 0 transparent; --card-sh:none;
+  --pill-bg:#1d1a15; --pill-tx:#e3b462; --vela:rgba(0,0,0,.6); --atual:#e3b462; --link:#b08d57; --ok:#e3b462; --trilho:#b08d57;
+}#page-frentes[data-fh=claro]{
+  --bg:#F5F5F7; --pn:#FFFFFF; --pn-h:#FFFFFF; --pn2:#EEEEF0; --ln:#DEDEE2; --tx:#1D1D1F; --mu:#646469; --mu2:#6E6E73;
+  --acc:#1D1D1F; --acc2:#1D1D1F; --bar:#C9C9CE; --bar-neg:#8E8E93; --pos:#15803D; --neg:#B42318;
+  --f-tit:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif; --f-tx:-apple-system,BlinkMacSystemFont,Inter,"Segoe UI",Helvetica,Arial,sans-serif; --opsz:"opsz" 32;
+  --tit-w:650; --tit-ls:-.04em; --r:24px; --r-sm:10px; --card-bd:0 0 0 1px #EDEDF0; --card-sh:0 10px 30px -18px rgba(29,29,31,.18);
+  --pill-bg:#1D1D1F; --pill-tx:#FFFFFF; --vela:rgba(29,29,31,.28); --atual:#0066CC; --link:#0066CC; --ok:#25D366; --trilho:#0066CC;
+}#page-frentes *{box-sizing:border-box;margin:0}#page-frentes{background:var(--bg);color:var(--tx);font:15px/1.5 var(--f-tx);-webkit-font-smoothing:antialiased}#page-frentes button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}#page-frentes :focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:var(--r-sm)}#page-frentes .fh-num{font-variant-numeric:tabular-nums}#page-frentes .fh-t{font-family:var(--f-tit);font-weight:var(--tit-w);letter-spacing:var(--tit-ls);font-variation-settings:var(--opsz)}#page-frentes .fh-neg{color:var(--neg)}#page-frentes .fh-head{display:flex;align-items:center;gap:16px;padding:18px 28px}#page-frentes .fh-marca{font-size:19px}#page-frentes .fh-tema{display:flex;padding:3px;border-radius:999px;background:var(--pn2)}#page-frentes .fh-tema button{padding:5px 12px;border-radius:999px;font-size:13px;color:var(--mu)}#page-frentes .fh-tema button[aria-pressed=true]{background:var(--pill-bg);color:var(--pill-tx)}#page-frentes .fh-mes{margin-left:auto;display:flex;align-items:center;gap:4px}#page-frentes .fh-mes button{width:32px;height:32px;border-radius:50%;color:var(--mu);font-size:18px}#page-frentes .fh-mes button:hover{background:var(--pn2);color:var(--tx)}#page-frentes .fh-mes b{min-width:150px;text-align:center;font-weight:600}#page-frentes .fh-main{max-width:1240px;margin:0 auto;padding:8px 28px 40px}#page-frentes /* total: o saldo é o número mais forte da tela; receita e despesa ficam menores ao lado */
+.fh-total{display:flex;align-items:flex-end;gap:44px;flex-wrap:wrap;padding:18px 0 34px}#page-frentes .fh-total div{display:grid}#page-frentes .fh-total small{color:var(--mu);font-size:13px}#page-frentes .fh-total .fh-saldo b{font-size:52px;line-height:1;color:var(--acc)}#page-frentes .fh-total .fh-rd2 b{font-size:22px}#page-frentes /* grade: 3 colunas; a GMD Internacional ocupa 2 (Portugal e USA lado a lado) */
+.fh-grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}#page-frentes .fh-card{background:var(--pn);border-radius:var(--r);box-shadow:var(--card-bd),var(--card-sh);padding:22px 22px 18px;text-align:left;display:grid;gap:16px;align-content:start;transition:background .15s}#page-frentes .fh-card:hover{background:var(--pn-h)}#page-frentes .fh-card.fh-largo{grid-column:span 2}#page-frentes .fh-cab{display:flex;align-items:baseline;gap:10px}#page-frentes .fh-cab .fh-tit{font-size:18px}#page-frentes[data-fh=claro] .fh-cab .fh-tit,#page-frentes[data-fh=claro] .fh-det h2{letter-spacing:-.02em}#page-frentes .fh-cab .fh-ent{font-size:12px;color:var(--mu2)}#page-frentes .fh-cab .fh-abre{margin-left:auto;font-size:13px;font-weight:500;color:var(--link);white-space:nowrap}#page-frentes .fh-card:hover .fh-abre{text-decoration:underline;text-underline-offset:3px}#page-frentes .fh-saldo-mes{display:grid;gap:2px}#page-frentes .fh-saldo-mes small{font-size:12px;color:var(--mu)}#page-frentes .fh-saldo-mes b{font-size:34px;line-height:1.1}#page-frentes .fh-rd{display:flex;gap:24px;font-size:14px}#page-frentes .fh-rd span{display:grid}#page-frentes .fh-rd small{font-size:12px;color:var(--mu)}#page-frentes .fh-delta{font-size:13px;color:var(--mu)}#page-frentes .fh-delta .fh-seta{color:var(--pos)}#page-frentes .fh-delta .fh-seta.fh-neg{color:var(--neg)}#page-frentes /* 6 meses de saldo: positivo acima da linha,#page-frentes negativo abaixo; o mês atual na cor de destaque */
+.fh-barras{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;height:48px}#page-frentes .fh-barras span{display:grid;grid-template-rows:1fr 1fr;background:linear-gradient(var(--ln),var(--ln)) 0 50%/100% 1px no-repeat}#page-frentes .fh-barras i{display:block;width:100%}#page-frentes .fh-barras i.fh-p{grid-row:1;align-self:end;background:var(--bar);border-radius:3px 3px 0 0}#page-frentes .fh-barras i.fh-n{grid-row:2;align-self:start;background:var(--bar-neg);border-radius:0 0 3px 3px}#page-frentes .fh-barras span:last-child i.fh-p{background:var(--atual)}#page-frentes .fh-barras span:last-child i.fh-n{background:var(--neg)}#page-frentes .fh-meses{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;font-size:11px;color:var(--mu2);text-align:center;margin-top:-10px}#page-frentes .fh-sub{border-top:1px solid var(--ln);padding-top:12px;display:flex;justify-content:space-between;gap:8px;font-size:14px}#page-frentes .fh-sub small{color:var(--mu)}#page-frentes .fh-duplo{display:grid;grid-template-columns:1fr 1fr;gap:22px}#page-frentes .fh-duplo>div{display:grid;gap:14px;align-content:start}#page-frentes .fh-duplo>div+div{border-left:1px solid var(--ln);padding-left:22px}#page-frentes .fh-duplo .fh-tit2{display:block;font-size:13px;font-weight:600;color:var(--acc2)}#page-frentes .fh-vazio{color:var(--mu);font-size:14px}#page-frentes .fh-ponto{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ok);margin-right:6px;vertical-align:1px}#page-frentes .fh-ponto.fh-vazio-p{background:none;box-shadow:inset 0 0 0 1.5px var(--mu2)}#page-frentes .fh-duplo .fh-tit2 small{font-weight:400;color:var(--mu);margin-left:4px}#page-frentes .fh-nota{font-size:12px;color:var(--mu2);margin-top:-8px}#page-frentes .fh-breve{display:grid;gap:8px;align-content:start}#page-frentes .fh-breve .fh-tit2{color:var(--mu)}#page-frentes /* detalhe: painel lateral */
+.fh-vela{position:fixed;inset:0;background:var(--vela);opacity:0;pointer-events:none;transition:opacity .2s}#page-frentes .fh-vela.fh-on{opacity:1;pointer-events:auto}#page-frentes .fh-det{position:fixed;top:0;right:0;bottom:0;width:min(520px,100%);background:var(--pn);box-shadow:-1px 0 0 var(--ln);padding:28px;overflow:auto;transform:translateX(100%);transition:transform .25s cubic-bezier(.2,.8,.2,1)}#page-frentes .fh-det.fh-on{transform:none}#page-frentes .fh-det:focus{outline:none}#page-frentes .fh-det .fh-fechar{position:absolute;top:18px;right:18px;width:36px;height:36px;border-radius:50%;font-size:22px;color:var(--mu)}#page-frentes .fh-det .fh-fechar:hover{background:var(--pn2);color:var(--tx)}#page-frentes .fh-det h2{font-size:26px;padding-right:44px}#page-frentes .fh-det .fh-ent{color:var(--mu);font-size:13px;margin:2px 0 8px}#page-frentes .fh-det h3{font-size:13px;font-weight:600;color:var(--mu);margin:26px 0 12px}#page-frentes .fh-cat{display:grid;grid-template-columns:1fr auto;gap:5px 12px;font-size:14px;margin-bottom:12px}#page-frentes .fh-cat .fh-trilho{grid-column:1/-1;height:5px;border-radius:3px;background:var(--pn2);overflow:hidden}#page-frentes .fh-cat .fh-trilho i{display:block;height:100%;background:var(--trilho);border-radius:3px}#page-frentes .fh-tx{display:grid;grid-template-columns:48px 1fr auto;gap:12px;padding:12px 0;border-top:1px solid var(--ln);font-size:14px}#page-frentes .fh-tx small{color:var(--mu)}#page-frentes .fh-tx .fh-st{font-size:12px;color:var(--mu)}
+
+@media (max-width:900px){#page-frentes .fh-grade{grid-template-columns:1fr}#page-frentes .fh-card.fh-largo{grid-column:auto}#page-frentes .fh-duplo{grid-template-columns:1fr}#page-frentes .fh-duplo>div+div{border-left:0;padding-left:0;border-top:1px solid var(--ln);padding-top:16px}#page-frentes .fh-total{gap:18px 28px}#page-frentes .fh-total .fh-saldo{flex-basis:100%}#page-frentes .fh-total .fh-saldo b{font-size:40px}#page-frentes .fh-total .fh-rd2 b{font-size:18px}#page-frentes .fh-head{padding:14px 16px;flex-wrap:wrap}#page-frentes .fh-main{padding:4px 16px 32px}#page-frentes .fh-marca{white-space:nowrap}#page-frentes .fh-mes{margin-left:auto}#page-frentes .fh-mes b{min-width:0;font-size:14px}#page-frentes .fh-tema{order:3}#page-frentes .fh-cab{flex-wrap:wrap;row-gap:2px}#page-frentes .fh-cab .fh-ent{order:3;flex-basis:100%}#page-frentes .fh-sub{flex-direction:column;gap:2px}
+}
+@media (prefers-reduced-motion:reduce){#page-frentes .fh-det,#page-frentes .fh-vela{transition:none}}
+
+#page-frentes{padding-top:56px;background:var(--bg);color:var(--tx);font:15px/1.5 var(--f-tx);min-height:100vh}
+#page-frentes .fh-vela{z-index:300}#page-frentes .fh-det{z-index:310}
+#page-frentes .fh-eq{background:var(--pn);border-radius:var(--r);box-shadow:var(--card-bd),var(--card-sh);padding:16px 22px;margin-bottom:16px;font-size:14px;display:flex;flex-wrap:wrap;gap:6px 34px;align-items:baseline}
+#page-frentes .fh-eq:empty{display:none}
+#page-frentes .fh-eq div{display:grid}#page-frentes .fh-eq small{color:var(--mu);font-size:12px}#page-frentes .fh-eq b{font-size:20px}#page-frentes .fh-eq .fh-eq-t{font-size:12px;color:var(--mu2);flex-basis:100%}
+#page-frentes .fh-nota-rodape{font-size:12px;color:var(--mu2);margin-top:22px}
+#page-frentes .fh-pos{color:var(--pos)}
+#page-frentes .fh-carregando{color:var(--mu);padding:40px 0;text-align:center}
+#page-frentes .fh-head{padding-top:6px}
+#page-frentes .fh-card{position:relative;cursor:pointer}
+#page-frentes .fh-cab h2{font-size:18px}
+#page-frentes .fh-abre::after{content:"";position:absolute;inset:0;border-radius:var(--r)}
+#page-frentes .fh-abre:focus-visible{outline:none}
+#page-frentes .fh-card:has(.fh-abre:focus-visible){outline:2px solid var(--acc);outline-offset:2px}
+@media (max-width:600px){#page-frentes .fh-det{padding:22px 18px}}
+
+/* FH:END */
 </style>
 </head>
 <body>
@@ -427,6 +468,7 @@ code { font-family: var(--mono); font-size: 11px; background: rgba(0,0,0,0.05); 
       <button class="nav-btn active" onclick="showPage('home')" id="nav-home">Início</button>
       <button class="nav-btn" onclick="showPage('invoices')" id="nav-invoices">Faturas</button>
       <button class="nav-btn" onclick="showPage('review')" id="nav-review">Revisão</button>
+      <button class="nav-btn" onclick="showPage('frentes'); fhLoad()" id="nav-frentes">Frentes</button>
       <button class="nav-btn" onclick="showPage('dashboard'); loadDashboard()" id="nav-dashboard">Dashboard</button>
       <button class="nav-btn" onclick="showPage('recebimentos'); loadRecebimentos()" id="nav-recebimentos">Recebimentos</button>
         <button class="nav-btn" id="nav-pagamentos" onclick="showPage('pagamentos'); loadFaturasPagar()">💳 Pagamentos</button>
@@ -437,6 +479,35 @@ code { font-family: var(--mono); font-size: 11px; background: rgba(0,0,0,0.05); 
       <button class="settings-btn" onclick="toggleSettings()" aria-label="Configurações" title="Configurações">⚙</button>
     </div>
   </nav>
+
+
+
+
+
+
+<!-- FH:BEGIN -->
+<div class="page" id="page-frentes" data-fh="claro">
+  <div id="fhRoot">
+    <div class="fh-head">
+      <div class="fh-marca fh-t">Dashboard por frente</div>
+      <div class="fh-tema" role="group" aria-label="Tema"><button data-t="claro" aria-pressed="true">Claro</button><button data-t="escuro" aria-pressed="false">Escuro</button></div>
+      <div class="fh-mes"><button id="fhAnt" aria-label="Mês anterior">‹</button><b id="fhNomeMes"></b><button id="fhProx" aria-label="Próximo mês">›</button></div>
+    </div>
+    <div class="fh-main">
+      <section class="fh-total" aria-label="Frentes em real somadas">
+        <div class="fh-saldo"><small>Saldo do mês (Pessoal com viagens + Q21 Brasil)</small><b class="fh-num fh-t" id="fhTS"></b></div>
+        <div class="fh-rd2"><small>Receita</small><b class="fh-num fh-t" id="fhTR"></b></div>
+        <div class="fh-rd2"><small>Despesa</small><b class="fh-num fh-t" id="fhTD"></b></div>
+      </section>
+      <div class="fh-eq" id="fhEq"></div>
+      <section class="fh-grade" id="fhGrade"><div class="fh-carregando">Carregando dados da planilha...</div></section>
+      <p class="fh-nota-rodape" id="fhRodape"></p>
+    </div>
+    <div class="fh-vela" id="fhVela"></div>
+    <aside class="fh-det" id="fhDet" role="dialog" aria-modal="true" aria-labelledby="fhDetTit" tabindex="-1"></aside>
+  </div>
+</div>
+<!-- FH:END -->
 
   <!-- HOME PAGE -->
   <div class="page active" id="page-home">
@@ -2141,7 +2212,7 @@ async function computeFinanceSummary() {
   const hdrs = { Authorization: 'Bearer ' + token };
 
   const [transR, despR, recR] = await Promise.all([
-    fetch(`${baseUrl}/transacoes!A1:P2000`, { headers: hdrs }),
+    fetch(`${baseUrl}/transacoes!A1:P4000`, { headers: hdrs }),
     fetch(`${baseUrl}/despesas!A1:V500`, { headers: hdrs }),
     fetch(`${baseUrl}/recebiveis!A1:R500`, { headers: hdrs })
   ]);
@@ -2258,7 +2329,7 @@ async function loadDashboard() {
     const hdrs = { Authorization: 'Bearer ' + token };
 
     const [transR, despR, recR] = await Promise.all([
-      fetch(`${baseUrl}/transacoes!A1:P2000`, { headers: hdrs }),
+      fetch(`${baseUrl}/transacoes!A1:P4000`, { headers: hdrs }),
       fetch(`${baseUrl}/despesas!A1:V500`, { headers: hdrs }),
       fetch(`${baseUrl}/recebiveis!A1:R500`, { headers: hdrs })
     ]);
@@ -3136,6 +3207,218 @@ window.addEventListener('load', () => {
   dropZone.addEventListener('dragleave',()=>dropZone.classList.remove('drag'));
   dropZone.addEventListener('drop',e=>{e.preventDefault();dropZone.classList.remove('drag');const f=e.dataTransfer.files[0];if(f&&f.type==='application/pdf'){document.getElementById('fileInput').files=e.dataTransfer.files;handleFile({files:e.dataTransfer.files});}});
 });
+/* FH:BEGIN */
+(function(){
+// Dashboard por frente. Design: Mat (design/dashboard-frentes.html). Dados: abas transacoes e recebiveis.
+// Regras (combinadas com o Glen em 13/12/2026):
+//  - Pessoal = PF_BR, com Viagens (categoria Viagem* ou projeto Missão*) separada da despesa.
+//  - Q21 Brasil = PJ_BR. PI Solutions = LLC_US (US$). Q21 Elite Europa = Q21_EUR (€); Londres entra depois.
+//  - GMD Impacto (PJ_BR2) é dos sócios David e Mônica: só entradas que chegam ao Glen (Restituíveis com "GMD", valor positivo)
+//    e empréstimos do Glen à GMD (Restituíveis com "GMD" negativo, ou despesa PJ_BR2 em cartão pessoal). Sem receita/despesa/saldo.
+//  - Total do topo soma só Pessoal + Q21 Brasil (R$). EUR e USD ficam fora até ter a cotação do mês.
+//  - Despesa = transacoes + parcelas pagas da aba despesas (sem duplicar), com valor negativo, exceto Tipo PAGAMENTO_CARTAO, PAGAMENTO_FATURA, RECEITA e TRANSFERENCIA (igual ao dashboard antigo).
+//  - Receita = recebiveis Paga (mês do pagamento, ou do vencimento se sem data); no Pessoal soma também Tipo RECEITA.
+//  - A receber = recebiveis Prevista + Vencida (saldo de hoje). Parcelas futuras = despesas Prevista com vencimento a partir do mês atual (Prevista de meses passados é resto antigo e fica de fora).
+//  - Linhas sem data não entram em mês nenhum; o rodapé avisa quantas são.
+const NOMES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const ABR=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const TEXC=['PAGAMENTO_CARTAO','PAGAMENTO_FATURA','RECEITA','TRANSFERENCIA'];
+const FR=[
+ {id:'pf',nome:'Pessoal',ent:'PF_BR',ents:['PF_BR'],moeda:'BRL'},
+ {id:'q21',nome:'Q21 Brasil',ent:'PJ_BR',ents:['PJ_BR'],moeda:'BRL'},
+ {id:'gmd',tipo:'gmd',nome:'GMD Impacto',ent:'PJ_BR2',ents:['PJ_BR2'],moeda:'BRL',nota:'Projeto dos sócios David e Mônica'},
+ {id:'eur',nome:'Q21 Elite Europa',ent:'Q21_EUR',ents:['Q21_EUR'],moeda:'EUR',largo:true},
+ {id:'pi',nome:'PI Solutions',ent:'Q21 Elite USA · LLC_US',ents:['LLC_US'],moeda:'USD'}
+];
+let T=[],R=[],RA=[],DF=[],COM=[],sem=0,ym=null,volta=null,carregado=false;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const key=d=>d.getFullYear()+'/'+String(d.getMonth()+1).padStart(2,'0');
+const prevKey=k=>{const [y,m]=k.split('/').map(Number);return key(new Date(y,m-2,1))};
+const nextKey=k=>{const [y,m]=k.split('/').map(Number);return key(new Date(y,m,1))};
+const nomeMes=k=>{const [y,m]=k.split('/').map(Number);return NOMES[m-1]+' de '+y};
+const fmt=(v,m='BRL')=>(v<0?'−':'')+new Intl.NumberFormat('pt-BR',{style:'currency',currency:m,maximumFractionDigits:0}).format(Math.abs(v));
+const sinal=v=>v>0?'fh-pos':v<0?'fh-neg':'';
+const diaMes=s=>{const d=parseBRDate(s);return d?String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0'):''};
+const moedaOK=(f,m)=>f.moeda==='EUR'?m==='EUR':f.moeda==='USD'?m==='USD':(m!=='EUR'&&m!=='USD');
+const isViagem=t=>/^viage/i.test(t.cat)||/^miss[aã]o/i.test(t.proj);
+const isGmd=t=>/restitu/i.test(t.cat)&&/gmd/i.test(t.desc);
+const lim=s=>String(s==null?'':s).replace(/\s+/g,' ').trim();
+// Estorno/crédito de compra: entrada positiva que abate a despesa do mês (não é receita).
+const isEstorno=t=>t.valor>0&&/estorno/i.test(t.sub+' '+t.desc);
+
+async function fhLoad(){
+  const cfg=JSON.parse(localStorage.getItem('q21_sheets_cfg')||'{}');
+  if(!cfg.id){toast('Configure o Google Sheets nas configurações ⚙','red');toggleSettings();return}
+  $('fhGrade').innerHTML='<div class="fh-carregando">Carregando dados da planilha...</div>';
+  try{
+    const token=await garantirToken();
+    const base=`https://sheets.googleapis.com/v4/spreadsheets/${cfg.id}/values`,h={Authorization:'Bearer '+token};
+    const [a,b,c,e]=await Promise.all([fetch(`${base}/transacoes!A1:P4000`,{headers:h}),fetch(`${base}/recebiveis!A1:R700`,{headers:h}),fetch(`${base}/despesas!A1:V1500`,{headers:h}),fetch(`${base}/Comissoes_Closers!A1:I30`,{headers:h})]);
+    const [tj,rj,dj,ej]=await Promise.all([a.json(),b.json(),c.json(),e.json()]);
+    COM=[];
+    for(const r of (ej.values||[]).slice(3)){
+      if(!r[0]||!r[1]||/^log/i.test(r[0])||r[0]==='ID_Pagamento')break;
+      COM.push({nome:r[0],moeda:String(r[1]).toUpperCase(),gerado:parseCurrencyValue(r[3]),pago:parseCurrencyValue(r[4]),saldo:parseCurrencyValue(r[5]),proj:parseCurrencyValue(r[8])});
+    }
+    const tr=(tj.values||[]).slice(1),rr=(rj.values||[]).slice(1);
+    sem=0;T=[];
+    tr.forEach(r=>{
+      if(!r[0])return;
+      const k=getMesAno(r[1]);
+      if(!k){sem++;return}
+      T.push({ym:k,dia:diaMes(r[1]),dt:parseBRDate(r[1]),desc:String(r[2]||'').replace(/\s+/g,' ').trim(),valor:parseCurrencyValue(r[3]),moeda:String(r[4]||'BRL').toUpperCase(),
+        conta:lim(r[6]),tipo:String(r[8]||'').toUpperCase().trim(),cat:lim(r[9]),sub:lim(r[10]),proj:lim(r[11]),ent:lim(r[12])});
+    });
+    // Parcelas pagas da aba despesas contam como despesa do mês da fatura (compra no cartão é despesa quando é cobrada).
+    // Não duplica o que já está em transacoes: mesmo mês, mesmo valor e mesma conta.
+    DF=[];RA=[];
+    const vistos={};T.forEach(t=>{if(t.valor<0){const q=t.ym+'|'+Math.abs(t.valor).toFixed(2)+'|'+t.conta;vistos[q]=(vistos[q]||0)+1}});
+    (dj.values||[]).slice(1).forEach(r=>{
+      if(r[0]&&String(r[16]||'').trim()==='Prevista'){const vd=parseBRDate(r[11]);if(vd)DF.push({dt:vd,ym:key(vd),dia:diaMes(r[11]),desc:String(r[3]||'').trim(),valor:Math.abs(parseCurrencyValue(r[12])),moeda:String(r[8]||'BRL').toUpperCase(),ent:lim(r[7]),cat:lim(r[4])})}
+      if(!r[0]||String(r[16]||'').trim()!=='Paga')return;
+      const ds=r[19]||r[11],k=getMesAno(ds);if(!k)return;
+      const v=parseCurrencyValue(r[12]);if(!v)return;
+      const val=v>0?-v:v,q=k+'|'+Math.abs(val).toFixed(2)+'|'+lim(r[15]);
+      if(vistos[q]>0){vistos[q]--;return}
+      T.push({ym:k,dia:diaMes(ds),dt:parseBRDate(ds),desc:String(r[3]||'').trim(),valor:val,moeda:String(r[8]||'BRL').toUpperCase(),conta:lim(r[15]),tipo:'CARTAO',cat:lim(r[4]),sub:lim(r[5]),proj:lim(r[6]),ent:lim(r[7])});
+    });
+    R=[];
+    rr.forEach(r=>{
+      const stt=String(r[11]||'').trim();
+      if(stt==='Prevista'||stt==='Vencida'){const vd=parseBRDate(r[9]);RA.push({st:stt,dt:vd,dia:diaMes(r[9]),cliente:r[2]||'',prod:r[3]||'',ent:r[4]||'',moeda:String(r[6]||'BRL').toUpperCase(),valor:Math.abs(parseCurrencyValue(r[10]))})}
+      if(stt!=='Paga')return;
+      const k=getMesAno(r[13])||getMesAno(r[9]);
+      if(!k)return;
+      R.push({ym:k,dia:diaMes(r[13]||r[9]),dt:parseBRDate(r[13]||r[9]),cliente:r[2]||'',prod:r[3]||'',ent:r[4]||'',moeda:String(r[6]||'BRL').toUpperCase(),valor:Math.abs(parseCurrencyValue(r[10]))});
+    });
+    if(!ym)ym=key(new Date());
+    carregado=true;render();
+  }catch(e){console.error(e);$('fhGrade').innerHTML='<div class="fh-carregando">Não consegui carregar a planilha. Tente ↺ de novo ou reconecte o Google.</div>'}
+}
+window.fhLoad=fhLoad;
+
+const despRows=(f,k,comViag)=>T.filter(t=>t.ym===k&&f.ents.includes(t.ent)&&((t.valor<0&&!TEXC.includes(t.tipo))||isEstorno(t))&&moedaOK(f,t.moeda)&&(comViag||f.id!=='pf'||!isViagem(t)));
+const recRows=(f,k)=>R.filter(r=>r.ym===k&&f.ents.includes(r.ent)&&moedaOK(f,r.moeda));
+const recPf=(k)=>T.filter(t=>t.ym===k&&t.ent==='PF_BR'&&t.tipo==='RECEITA'&&t.valor>0&&!isGmd(t)&&!isEstorno(t)&&moedaOK({moeda:'BRL'},t.moeda));
+const soma=(a,fn)=>a.reduce((s,x)=>s+fn(x),0);
+function calc(f,k){
+  let r=soma(recRows(f,k),x=>x.valor);
+  if(f.id==='pf')r+=soma(recPf(k),x=>x.valor);
+  const d=soma(despRows(f,k,false),x=>-x.valor);
+  return {r,d,s:r-d};
+}
+const hoje0=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),1)};
+const aRecRows=f=>RA.filter(r=>f.ents.includes(r.ent)&&moedaOK(f,r.moeda));
+const futRows=f=>DF.filter(r=>f.ents.includes(r.ent)&&moedaOK(f,r.moeda)&&r.dt>=hoje0());
+// Resumo do card: mês atual + os próximos 3 meses (financiamentos vão até 2029); a lista completa fica no detalhe.
+const lim3=()=>{const h=hoje0();return new Date(h.getFullYear(),h.getMonth()+4,1)};
+const fut3=f=>futRows(f).filter(r=>r.dt<lim3());
+const ate3=()=>'até '+NOMES[(lim3().getMonth()+11)%12];
+const comBRL=()=>{const a=COM.filter(c=>c.moeda==='BRL');return {saldo:soma(a,c=>Math.max(0,c.saldo)),proj:soma(a,c=>c.proj),lista:a}};
+function agenda(f){
+  const m=f.moeda,a=aRecRows(f),prev=soma(a.filter(r=>r.st==='Prevista'),x=>x.valor),venc=soma(a.filter(r=>r.st==='Vencida'),x=>x.valor),fu=fut3(f),tf=soma(fu,x=>x.valor),pk=nextKey(key(new Date())),prox=soma(fu.filter(r=>r.ym===pk),x=>x.valor);
+  let h='';
+  if(prev||venc)h+=`<div class="fh-sub"><span>A receber</span><span class="fh-num">${fmt(prev+venc,m)} <small>${venc?`· vencido ${fmt(venc,m)}`:'· nada vencido'}</small></span></div>`;
+  if(f.id==='q21'){const cm=comBRL();if(cm.saldo||cm.proj)h+=`<div class="fh-sub"><span>Comissões a pagar</span><span class="fh-num">${fmt(-cm.saldo)} <small>· projeção ${fmt(-cm.proj)}</small></span></div>`}
+  if(tf)h+=`<div class="fh-sub"><span>Parcelas futuras (${ate3()})</span><span class="fh-num">${fmt(-tf,m)} <small>· ${ABR[+pk.split('/')[1]-1]} ${fmt(-prox,m)}</small></span></div>`;
+  return h;
+}
+const gmdEntr=k=>T.filter(t=>t.ym===k&&t.valor>0&&isGmd(t));
+const gmdEmp=k=>T.filter(t=>t.ym===k&&t.valor<0&&(isGmd(t)||(t.ent==='PJ_BR2'&&!TEXC.includes(t.tipo))));
+const ultimos=(k)=>{const a=[];let c=k;for(let i=0;i<6;i++){a.unshift(c);c=prevKey(c)}return a};
+
+function barras(vals,ks,m='BRL'){
+  const max=Math.max(...vals.map(Math.abs),1),rot=(v,i)=>ABR[+ks[i].split('/')[1]-1]+': '+fmt(v,m);
+  return `<div class="fh-barras" role="img" aria-label="Últimos 6 meses. ${esc(vals.map(rot).join('; '))}">${vals.map((v,i)=>`<span title="${esc(rot(v,i))}"><i class="${v<0?'fh-n':'fh-p'}" style="height:${Math.max(2,Math.abs(v)/max*22)}px"></i></span>`).join('')}</div><div class="fh-meses" aria-hidden="true">${ks.map(k=>`<span>${ABR[+k.split('/')[1]-1]}</span>`).join('')}</div>`;
+}
+const deltaTxt=(s,sAnt,m)=>{const d=s-sAnt;if(!sAnt&&!s)return'';if(Math.round(d)===0)return `Igual a ${NOMES[+prevKey(ym).split('/')[1]-1]}`;return `<span class="fh-seta${d>=0?'':' fh-neg'}">${d>=0?'▲':'▼'}</span> ${fmt(Math.abs(d),m)} ${d>=0?'acima':'abaixo'} de ${NOMES[+prevKey(ym).split('/')[1]-1]}`};
+function bloco(f,c,cAnt,ks,hist,m){
+  if(!c.r&&!c.d)return `<p class="fh-vazio">Sem lançamentos em ${NOMES[+ym.split('/')[1]-1]}.${(cAnt.r||cAnt.d)?` Em ${NOMES[+prevKey(ym).split('/')[1]-1]} o saldo foi ${fmt(cAnt.s,m)}.`:''}</p>${barras(hist,ks,m)}`;
+  return `<div class="fh-saldo-mes"><small>Saldo do mês</small><b class="fh-num fh-t ${c.s<0?'fh-neg':''}">${fmt(c.s,m)}</b></div>
+  <div class="fh-rd"><span><small>Receita</small><span class="fh-num">${fmt(c.r,m)}</span></span><span><small>Despesa${f.id==='pf'?' (sem viagens)':''}</small><span class="fh-num">${fmt(-c.d,m)}</span></span></div>
+  <div class="fh-delta">${deltaTxt(c.s,cAnt.s,m)}</div>${barras(hist,ks,m)}`;
+}
+function blocoGmd(f){
+  const ks=ultimos(ym),pk=prevKey(ym);
+  const entr=soma(gmdEntr(ym),x=>x.valor),entrAnt=soma(gmdEntr(pk),x=>x.valor),emp=soma(gmdEmp(ym),x=>Math.abs(x.valor)),empAnt=soma(gmdEmp(pk),x=>Math.abs(x.valor));
+  const hist=ks.map(k=>soma(gmdEntr(k),x=>x.valor)),nm=NOMES[+ym.split('/')[1]-1],np=NOMES[+pk.split('/')[1]-1];
+  const nota=`<p class="fh-nota">${f.nota}. Aqui entra só o que chega ao Glen e o que ele empresta com cartões pessoais.</p>`;
+  const sub=`<div class="fh-sub"><span>Empréstimos à GMD</span><span class="fh-num">${fmt(-emp)} <small>· ${ABR[+pk.split('/')[1]-1]} ${fmt(-empAnt)}</small></span></div>`;
+  if(!entr)return nota+`<p class="fh-vazio">Sem entradas em ${nm}.${entrAnt?` Em ${np} entraram ${fmt(entrAnt)}.`:''}</p>${barras(hist,ks)}${sub}`;
+  return nota+`<div class="fh-saldo-mes"><small>Entradas do mês</small><b class="fh-num fh-t">${fmt(entr)}</b></div><div class="fh-delta">${deltaTxt(entr,entrAnt,'BRL')}</div>${barras(hist,ks)}${sub}`;
+}
+function frenteBloco(f){
+  const ks=ultimos(ym),m=f.moeda,pk=prevKey(ym);
+  return bloco(f,calc(f,ym),calc(f,pk),ks,ks.map(k=>calc(f,k).s),m);
+}
+function card(f){
+  let corpo;
+  if(f.tipo==='gmd')corpo=blocoGmd(f);
+  else if(f.id==='eur'){
+    corpo=`<div class="fh-duplo"><div><span class="fh-tit2"><i class="fh-ponto" aria-hidden="true"></i>Portugal <small>em operação</small></span>${frenteBloco(f)}</div>
+    <div class="fh-breve"><span class="fh-tit2"><i class="fh-ponto fh-vazio-p" aria-hidden="true"></i>Londres</span><p class="fh-vazio">Entra em breve. O espaço já está reservado.</p></div></div>`;
+  }else{
+    corpo=frenteBloco(f);
+    if(f.id==='pf'){
+      const v=soma(despRows(f,ym,true).filter(isViagem),x=>-x.valor),vA=soma(despRows(f,prevKey(ym),true).filter(isViagem),x=>-x.valor);
+      corpo+=`<div class="fh-sub"><span>Viagens</span><span class="fh-num">${fmt(-v)} <small>· ${ABR[+prevKey(ym).split('/')[1]-1]} ${fmt(-vA)}</small></span></div>`;
+    }
+  }
+  if(f.tipo!=='gmd')corpo+=agenda(f);
+  return `<article class="fh-card${f.largo?' fh-largo':''}" data-id="${f.id}">
+  <div class="fh-cab"><h2 class="fh-tit fh-t">${esc(f.nome)}</h2><span class="fh-ent">${esc(f.ent)}</span><button class="fh-abre" aria-haspopup="dialog" aria-label="Ver detalhe de ${esc(f.nome)}">Detalhe <span aria-hidden="true">›</span></button></div>${corpo}</article>`;
+}
+function render(){
+  $('fhNomeMes').textContent=nomeMes(ym).replace(/^./,c=>c.toUpperCase());
+  const br=[FR[0],FR[1]],cs=br.map(f=>calc(f,ym)),viag=soma(despRows(FR[0],ym,true).filter(isViagem),x=>-x.valor),R_=soma(cs,c=>c.r),D_=soma(cs,c=>c.d)+viag;
+  $('fhTR').textContent=fmt(R_);$('fhTD').textContent=fmt(-D_);$('fhTS').textContent=fmt(R_-D_);
+  const cm=comBRL(),aRb=soma(br.flatMap(aRecRows),x=>x.valor),vencB=soma(br.flatMap(aRecRows).filter(x=>x.st==='Vencida'),x=>x.valor),futB=soma(br.flatMap(fut3),x=>x.valor);
+  const custo=D_+cm.saldo,falta=Math.max(0,custo-R_);
+  $('fhEq').innerHTML=`<span class="fh-eq-t">Contas do mês contra o que já entrou, em R$ (Pessoal com viagens + Q21 Brasil). As contas do mês são as despesas mais as comissões a pagar.</span>
+  <div><small>Contas do mês</small><b class="fh-num fh-t">${fmt(-custo)}</b></div>
+  <div><small>Já entrou</small><b class="fh-num fh-t">${fmt(R_)}</b></div>
+  <div><small>${falta?'Falta entrar':'Sobra no mês'}</small><b class="fh-num fh-t ${falta?'fh-neg':''}">${falta?fmt(-falta):fmt(R_-custo)}</b></div>
+  <div><small>A receber em aberto</small><b class="fh-num fh-t">${fmt(aRb)}</b><small>vencido ${fmt(vencB)}</small></div>
+  <div><small>Parcelas futuras (${ate3()})</small><b class="fh-num fh-t">${fmt(-futB)}</b></div>`;
+  $('fhGrade').innerHTML=FR.map(card).join('');
+  $('fhRodape').textContent=(sem?`${sem} ${sem===1?'lançamento sem data na aba transacoes não entra':'lançamentos sem data na aba transacoes não entram'} em nenhum mês. `:'')+'Euro e dólar não entram no total do topo até haver cotação do mês. Despesas = transacoes + parcelas pagas da aba despesas.';
+}
+function detalhe(id){
+  const f=FR.find(x=>x.id===id),m=f.moeda;let rows=[],cats=[];
+  if(f.tipo==='gmd'){
+    rows=[...gmdEntr(ym).map(t=>({dia:t.dia,dt:t.dt,desc:t.desc,cat:'Entrada',v:t.valor,st:'Recebido'})),...gmdEmp(ym).map(t=>({dia:t.dia,dt:t.dt,desc:t.desc,cat:'Empréstimo',v:t.valor,st:'Pago'}))];
+  }else{
+    const ds=despRows(f,ym,true),g={};ds.forEach(t=>{const c=t.cat||'Sem categoria';g[c]=(g[c]||0)-t.valor});
+    cats=Object.entries(g).sort((a,b)=>b[1]-a[1]);
+    rows=[...ds.map(t=>({dia:t.dia,dt:t.dt,desc:t.desc,cat:t.cat||'Sem categoria',v:t.valor,st:'Pago'})),
+      ...recRows(f,ym).map(r=>({dia:r.dia,dt:r.dt,desc:(r.cliente+(r.prod?' · '+r.prod:'')).trim(),cat:'Receita',v:r.valor,st:'Recebido'})),
+      ...(f.id==='pf'?recPf(ym).map(t=>({dia:t.dia,dt:t.dt,desc:t.desc,cat:'Receita',v:t.valor,st:'Recebido'})):[])];
+  }
+  rows.sort((a,b)=>(b.dt||0)-(a.dt||0));
+  const ar=f.tipo==='gmd'?[]:aRecRows(f).sort((a,b)=>(a.dt||0)-(b.dt||0)),fu=f.tipo==='gmd'?[]:futRows(f).sort((a,b)=>a.dt-b.dt);
+  const lista=(arr,fn)=>arr.slice(0,40).map(fn).join('')+(arr.length>40?`<p class="fh-vazio">+ ${arr.length-40} itens</p>`:'');
+  const tot=cats.reduce((a,c)=>a+Math.max(0,c[1]),0)||1,mostra=rows.slice(0,80);
+  $('fhDet').innerHTML=`<button class="fh-fechar" aria-label="Fechar">×</button><h2 id="fhDetTit" class="fh-t">${esc(f.nome)}</h2><div class="fh-ent">${esc(f.ent)} · ${nomeMes(ym)}</div>
+  ${cats.length?`<h3>Despesa por categoria</h3>${cats.map(([n,v])=>`<div class="fh-cat"><span>${esc(n)}</span><span class="fh-num ${v<0?'fh-pos':''}">${fmt(-v,m)}</span><div class="fh-trilho"><i style="width:${Math.max(0,v)/tot*100}%"></i></div></div>`).join('')}`:''}
+  <h3>Lançamentos do mês${rows.length>mostra.length?` (${mostra.length} de ${rows.length})`:''}</h3>${mostra.length?mostra.map(x=>`<div class="fh-tx"><small class="fh-num">${x.dia}</small><span>${esc(x.desc)}<br><span class="fh-st">${esc(x.cat)} · <i class="fh-ponto" aria-hidden="true"></i>${x.st}</span></span><span class="fh-num ${sinal(x.v)}">${fmt(x.v,m)}</span></div>`).join(''):'<p class="fh-vazio">Nenhum lançamento neste mês.</p>'}
+  ${ar.length?`<h3>A receber (${ar.length})</h3>`+lista(ar,x=>`<div class="fh-tx"><small class="fh-num">${x.dia}</small><span>${esc((x.cliente+(x.prod?' · '+x.prod:'')).trim())}<br><span class="fh-st"><i class="fh-ponto fh-vazio-p" aria-hidden="true"></i>${x.st==='Vencida'?'Vencida':'Prevista'}</span></span><span class="fh-num ${x.st==='Vencida'?'fh-neg':''}">${fmt(x.valor,m)}</span></div>`):''}
+  ${f.id==='q21'&&comBRL().lista.length?`<h3>Comissões de closers</h3>`+comBRL().lista.map(c=>`<div class="fh-cat"><span>${esc(c.nome)}</span><span class="fh-num">${fmt(-Math.max(0,c.saldo))}</span><small style="grid-column:1/-1;color:var(--mu)">Gerado ${fmt(c.gerado)} · pago ${fmt(c.pago)} · projeção futura ${fmt(c.proj)}</small></div>`).join(''):''}
+  ${fu.length?`<h3>Parcelas futuras (${fu.length}) · ${ate3()} ${fmt(-soma(fut3(f),x=>x.valor),m)} · total ${fmt(-soma(fu,x=>x.valor),m)}</h3>`+lista(fu,x=>`<div class="fh-tx"><small class="fh-num">${x.dia}/${String(x.dt.getFullYear()).slice(2)}</small><span>${esc(x.desc)}<br><span class="fh-st">${esc(x.cat||'Sem categoria')} · <i class="fh-ponto fh-vazio-p" aria-hidden="true"></i>Prevista</span></span><span class="fh-num">${fmt(-x.valor,m)}</span></div>`):''}`;
+  volta=document.activeElement;document.body.style.overflow='hidden';$('fhVela').classList.add('fh-on');$('fhDet').classList.add('fh-on');$('fhDet').focus();
+  $('fhDet').querySelector('.fh-fechar').onclick=fecha;
+}
+function fecha(){document.body.style.overflow='';$('fhVela').classList.remove('fh-on');$('fhDet').classList.remove('fh-on');volta&&volta.focus()}
+$('fhGrade').onclick=e=>{const c=e.target.closest('.fh-card');c&&detalhe(c.dataset.id)};
+$('fhVela').onclick=fecha;
+// ponytail: trava de foco simples, o único controle focável do painel é o botão Fechar; se o painel ganhar links ou botões, trocar por um ciclo entre o primeiro e o último focável
+document.addEventListener('keydown',e=>{if(!$('fhDet').classList.contains('fh-on'))return;if(e.key==='Escape')fecha();else if(e.key==='Tab'){e.preventDefault();$('fhDet').querySelector('.fh-fechar').focus()}});
+$('fhAnt').onclick=()=>{ym=prevKey(ym);render()};$('fhProx').onclick=()=>{ym=nextKey(ym);render()};
+const tema=t=>{$('page-frentes').dataset.fh=t;document.querySelectorAll('#page-frentes .fh-tema button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));try{localStorage.setItem('fh-tema',t)}catch(e){}};
+document.querySelector('#page-frentes .fh-tema').onclick=e=>{const b=e.target.closest('button');b&&tema(b.dataset.t)};
+try{tema(localStorage.getItem('fh-tema')||'claro')}catch(e){tema('claro')}
+})();
+/* FH:END */
 </script>
 </body>
 </html>
