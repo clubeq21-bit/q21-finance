@@ -468,6 +468,7 @@ code { font-family: var(--mono); font-size: 11px; background: rgba(0,0,0,0.05); 
       <button class="nav-btn active" onclick="showPage('home')" id="nav-home">Início</button>
       <button class="nav-btn" onclick="showPage('invoices')" id="nav-invoices">Faturas</button>
       <button class="nav-btn" onclick="showPage('review')" id="nav-review">Revisão</button>
+      <button class="nav-btn" onclick="showPage('visao'); const v=document.getElementById('visaoFrame'); if(!v.src) v.src='visao.html'" id="nav-visao">Visão geral</button>
       <button class="nav-btn" onclick="showPage('frentes'); fhLoad()" id="nav-frentes">Frentes</button>
       <button class="nav-btn" onclick="showPage('dashboard'); loadDashboard()" id="nav-dashboard">Dashboard</button>
       <button class="nav-btn" onclick="showPage('recebimentos'); loadRecebimentos()" id="nav-recebimentos">Recebimentos</button>
@@ -485,6 +486,7 @@ code { font-family: var(--mono); font-size: 11px; background: rgba(0,0,0,0.05); 
 
 
 
+<div class="page" id="page-visao"><iframe id="visaoFrame" title="Visão geral" style="display:block;width:100%;height:calc(100vh - 56px);border:0"></iframe></div>
 <!-- FH:BEGIN -->
 <div class="page" id="page-frentes" data-fh="claro">
   <div id="fhRoot">
@@ -1871,10 +1873,10 @@ function popularSelectEntidades(selectId, selected) {
 }
 
 const CARTOES_DEFAULT = [
-  { id:'SMILES_CARD', nome:'Smiles', banco:'Itaú', entidade:'PF_BR', moeda:'BRL', fech:6, venc:18, tipo:'cartao' },
+  { id:'SMILES_CARD', nome:'Smiles', banco:'Banco do Brasil', entidade:'PF_BR', moeda:'BRL', fech:6, venc:18, tipo:'cartao' },
   { id:'ITAU_CARD',   nome:'Azul Infinity', banco:'Itaú', entidade:'PF_BR', moeda:'BRL', fech:23, venc:1, tipo:'cartao' },
   { id:'ELO_CARD',    nome:'Elo Black', banco:'Itaú', entidade:'PF_BR', moeda:'BRL', fech:10, venc:20, tipo:'cartao' },
-  { id:'VISA_INFINTY_BLACK', nome:'Visa Infinite', banco:'Itaú', entidade:'PF_BR', moeda:'BRL', fech:18, venc:28, tipo:'cartao' },
+  { id:'VISA_INFINTY_BLACK', nome:'Visa Infinite', banco:'Banco do Brasil', entidade:'PF_BR', moeda:'BRL', fech:18, venc:28, tipo:'cartao' },
   { id:'NUBANK_CARD', nome:'Nubank', banco:'Nubank', entidade:'PJ_BR3', moeda:'BRL', fech:11, venc:18, tipo:'cartao' },
   { id:'C6_CARD', nome:'C6 Bank (emprestado GMD)', banco:'C6 Bank', entidade:'PJ_BR2', moeda:'BRL', fech:5, venc:15, tipo:'cartao' },
 ];
@@ -3417,6 +3419,8 @@ $('fhAnt').onclick=()=>{ym=prevKey(ym);render()};$('fhProx').onclick=()=>{ym=nex
 const tema=t=>{$('page-frentes').dataset.fh=t;document.querySelectorAll('#page-frentes .fh-tema button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));try{localStorage.setItem('fh-tema',t)}catch(e){}};
 document.querySelector('#page-frentes .fh-tema').onclick=e=>{const b=e.target.closest('button');b&&tema(b.dataset.t)};
 try{tema(localStorage.getItem('fh-tema')||'claro')}catch(e){tema('claro')}
+// Aba Visão geral (visao.html, em iframe da mesma origem): usa os mesmos dados e regras desta aba.
+window.fhDados=async()=>{if(!carregado)await fhLoad();return carregado?{FR,cartoes:getCartoes(),contas:CONTAS_BANCARIAS,despRows,recRows,recPf,gmdEntr,gmdEmp}:null};
 })();
 /* FH:END */
 </script>
