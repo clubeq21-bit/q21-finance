@@ -1345,9 +1345,9 @@ async function analisarPlanilha() {
     const headers = { Authorization: 'Bearer ' + token };
 
     const [transR, despR, recR, ctrlR] = await Promise.all([
-      fetch(`${baseUrl}/transacoes!A1:P500`, { headers }),
-      fetch(`${baseUrl}/despesas!A1:V200`, { headers }),
-      fetch(`${baseUrl}/recebiveis!A1:R200`, { headers }),
+      fetch(`${baseUrl}/transacoes!A:P`, { headers }),
+      fetch(`${baseUrl}/despesas!A:V`, { headers }),
+      fetch(`${baseUrl}/recebiveis!A:R`, { headers }),
       fetch(`${baseUrl}/controle_parceladas!A1:N100`, { headers })
     ]);
     const [transData, despData, recData, ctrlData] = await Promise.all([transR.json(), despR.json(), recR.json(), ctrlR.json()]);
@@ -1954,7 +1954,7 @@ async function obterGlossarioCategorias() {
     const ssid = shCfg.id || (typeof Q21_SSID !== 'undefined' ? Q21_SSID : '');
     if (!ssid) return '';
     const token = await garantirToken();
-    const res = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${ssid}/values/transacoes!C2:K3000`, { headers: { Authorization: 'Bearer ' + token } });
+    const res = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${ssid}/values/transacoes!C2:K`, { headers: { Authorization: 'Bearer ' + token } });
     if (!res.ok) return '';
     const data = await res.json();
     const rows = data.values || [];
@@ -2214,9 +2214,9 @@ async function computeFinanceSummary() {
   const hdrs = { Authorization: 'Bearer ' + token };
 
   const [transR, despR, recR] = await Promise.all([
-    fetch(`${baseUrl}/transacoes!A1:P4000`, { headers: hdrs }),
-    fetch(`${baseUrl}/despesas!A1:V500`, { headers: hdrs }),
-    fetch(`${baseUrl}/recebiveis!A1:R500`, { headers: hdrs })
+    fetch(`${baseUrl}/transacoes!A:P`, { headers: hdrs }),
+    fetch(`${baseUrl}/despesas!A:V`, { headers: hdrs }),
+    fetch(`${baseUrl}/recebiveis!A:R`, { headers: hdrs })
   ]);
   const [transJson, despJson, recJson] = await Promise.all([transR.json(), despR.json(), recR.json()]);
 
@@ -2331,9 +2331,9 @@ async function loadDashboard() {
     const hdrs = { Authorization: 'Bearer ' + token };
 
     const [transR, despR, recR] = await Promise.all([
-      fetch(`${baseUrl}/transacoes!A1:P4000`, { headers: hdrs }),
-      fetch(`${baseUrl}/despesas!A1:V500`, { headers: hdrs }),
-      fetch(`${baseUrl}/recebiveis!A1:R500`, { headers: hdrs })
+      fetch(`${baseUrl}/transacoes!A:P`, { headers: hdrs }),
+      fetch(`${baseUrl}/despesas!A:V`, { headers: hdrs }),
+      fetch(`${baseUrl}/recebiveis!A:R`, { headers: hdrs })
     ]);
     const [transJson, despJson, recJson] = await Promise.all([transR.json(), despR.json(), recR.json()]);
 
@@ -2782,7 +2782,7 @@ async function loadRecebimentos() {
 
   try {
     const resp = await fetch(
-      `https://sheets.googleapis.com/v4/spreadsheets/${shCfg.id}/values/recebiveis!A1:R500`,
+      `https://sheets.googleapis.com/v4/spreadsheets/${shCfg.id}/values/recebiveis!A:R`,
       { headers: { Authorization: 'Bearer ' + googleAccessToken } }
     );
     if (!resp.ok) throw new Error('Sheets ' + resp.status);
@@ -3073,7 +3073,7 @@ async function confirmarBaixa() {
       listEl.innerHTML = '<div style="padding:20px;color:var(--muted)">Carregando...</div>';
       try {
         const token = await garantirToken();
-        const url = `https://sheets.googleapis.com/v4/spreadsheets/${Q21_SSID}/values/despesas!A2:V3000`;
+        const url = `https://sheets.googleapis.com/v4/spreadsheets/${Q21_SSID}/values/despesas!A2:V`;
         const res = await fetch(url, { headers: { Authorization: 'Bearer ' + token } });
         if (!res.ok) throw new Error('Falha ao ler despesas: ' + res.status);
         const data = await res.json();
@@ -3256,7 +3256,7 @@ async function fhLoad(){
   try{
     const token=await garantirToken();
     const base=`https://sheets.googleapis.com/v4/spreadsheets/${cfg.id}/values`,h={Authorization:'Bearer '+token};
-    const [a,b,c,e]=await Promise.all([fetch(`${base}/transacoes!A1:P4000`,{headers:h}),fetch(`${base}/recebiveis!A1:R700`,{headers:h}),fetch(`${base}/despesas!A1:V1500`,{headers:h}),fetch(`${base}/Comissoes_Closers!A1:I30`,{headers:h})]);
+    const [a,b,c,e]=await Promise.all([fetch(`${base}/transacoes!A:P`,{headers:h}),fetch(`${base}/recebiveis!A:R`,{headers:h}),fetch(`${base}/despesas!A:V`,{headers:h}),fetch(`${base}/Comissoes_Closers!A1:I30`,{headers:h})]);
     const [tj,rj,dj,ej]=await Promise.all([a.json(),b.json(),c.json(),e.json()]);
     COM=[];
     for(const r of (ej.values||[]).slice(3)){
